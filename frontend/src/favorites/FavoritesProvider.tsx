@@ -1,14 +1,33 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { FavoritesContext, MAX_FAVORITES } from "./context";
 import { no } from "../i18n/no";
+
+const STORAGE_KEY = "boligvelger-favorites";
+
+function loadFavorites(): number[] {
+  try {
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+}
 
 export default function FavoritesProvider({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [favorites, setFavorites] = useState<number[]>([]);
+  const [favorites, setFavorites] = useState<number[]>(loadFavorites);
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+    } catch {
+      // Lagring er ikke tilgjengelig (f.eks. privat modus). Appen virker likevel.
+    }
+  }, [favorites]);
 
   function isFavorite(id: number) {
     return favorites.includes(id);

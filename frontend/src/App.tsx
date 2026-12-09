@@ -8,6 +8,8 @@ import WhyCheaper from "./pages/WhyCheaper";
 import ComparePage from "./pages/ComparePage";
 import Favorites from "./pages/Favorites";
 import Ranking from "./pages/Ranking";
+import Confirm from "./pages/Confirm";
+import Receipt from "./pages/Receipt";
 
 export default function App() {
   return (
@@ -22,6 +24,8 @@ export default function App() {
             <Route path="/sammenlign" element={<ComparePage />} />
             <Route path="/favoritter" element={<Favorites />} />
             <Route path="/rangering" element={<Ranking />} />
+            <Route path="/bekreft" element={<Confirm />} />
+            <Route path="/kvittering" element={<Receipt />} />
           </Route>
         </Routes>
       </BrowserRouter>

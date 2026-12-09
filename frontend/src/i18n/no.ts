@@ -45,6 +45,27 @@ export const no = {
     backToList: "‹ Tilbake til boligene",
     next: "Gå videre",
   },
+  confirm: {
+    title: "Se over før du sender",
+    intro: "Dette er rekkefølgen du sender inn:",
+    deadline: "Frist",
+    reminder: "Du kan endre rekkefølgen helt frem til fristen.",
+    checkbox: "Jeg har sjekket at rekkefølgen er riktig",
+    edit: "‹ Endre rekkefølge",
+    send: "Send inn",
+  },
+  receipt: {
+    title: "Rangeringen er sendt inn",
+    sentAt: "Sendt",
+    yourOrder: "Din rekkefølge",
+    nextTitle: "Hva skjer nå?",
+    nextSteps: [
+      "Du får en bekreftelse på e-post.",
+      "Etter fristen fordeles boligene etter ansiennitet.",
+      "Du får beskjed om hvilken bolig du har fått.",
+    ],
+    backHome: "Til forsiden",
+  },
   apartment: {
     unit: "Leilighet",
     floor: "etasje",

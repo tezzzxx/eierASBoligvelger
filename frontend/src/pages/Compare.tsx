@@ -7,10 +7,11 @@ import SavingsBadge from "../components/SavingsBadge";
 import "../components/components.css";
 
 interface Props {
-  apartments: Apartment[]; // favorittene som skal sammenlignes (2–3 stk)
+  apartments: Apartment[]; // de to boligene som sammenlignes
   isFavorite: (id: Apartment["id"]) => boolean;
   onToggleFavorite: (id: Apartment["id"]) => void;
   nextHref?: string;
+  canRank?: boolean; // true når brukeren har minst 2 favoritter
 }
 
 // Lavere lån per måned: 5 % rente, 30 år
@@ -71,6 +72,7 @@ export default function Compare({
   isFavorite,
   onToggleFavorite,
   nextHref = "/rangering",
+  canRank = false,
 }: Props) {
   if (apartments.length < 2) {
     return (
@@ -78,7 +80,7 @@ export default function Compare({
         <Link to="/boliger">‹ Tilbake til boligene</Link>
         <h1>Sammenlign</h1>
         <p className="compare__sub">
-          Legg til minst to favoritter for å sammenligne dem.
+          Velg to boliger med «Sammenlign»-knappen i listen.
         </p>
       </main>
     );
@@ -151,9 +153,15 @@ export default function Compare({
         tallene: sol og utsikt kan være viktigere enn pris.
       </p>
 
-      <Link to={nextHref} className="compare__next">
-        Sett dem i rekkefølge ›
-      </Link>
+      {canRank ? (
+        <Link to={nextHref} className="compare__next">
+          Sett dem i rekkefølge ›
+        </Link>
+      ) : (
+        <p className="alert" role="status">
+          Trykk ♡ på minst 2 boliger for å sette dem i rekkefølge.
+        </p>
+      )}
     </main>
   );
 }
