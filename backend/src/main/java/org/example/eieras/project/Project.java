@@ -39,4 +39,10 @@ public class Project {
 
     @OneToMany(mappedBy = "project")
     private List<Apartment> apartments = new ArrayList<>();
+
+    @Column(nullable = false)
+    private String county;
+
+    @Column(nullable = false)
+    private String municipality;
 }

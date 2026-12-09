@@ -1,10 +1,8 @@
 package org.example.eieras.apartment;
 
 import org.example.eieras.common.ApartmentDto;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.example.eieras.common.Sun;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,8 +18,15 @@ public class ApartmentController {
     }
 
     @GetMapping
-    public List<ApartmentDto> findall() {
-        return service.findAll();
+    public List<ApartmentDto> getAll(
+            @RequestParam(required = false) Long maxPrice,
+            @RequestParam(required = false) Integer minRooms,
+            @RequestParam(required = false) List<Integer> floors,
+            @RequestParam(required = false) Sun sun,
+            @RequestParam(required = false) String county,
+            @RequestParam(required = false) String municipality
+    ) {
+        return service.findAll(maxPrice, minRooms, floors, sun, county, municipality);
     }
 
     @GetMapping("/{id}")
