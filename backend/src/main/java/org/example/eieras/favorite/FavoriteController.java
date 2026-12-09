@@ -1,5 +1,5 @@
 package org.example.eieras.favorite;
-
+import org.example.eieras.common.ApartmentDto;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.example.eieras.buyer.CurrentBuyer;
@@ -14,17 +14,17 @@ public class FavoriteController{
     private final CurrentBuyer currentBuyer;
 
     @GetMapping
-    public List<FavoriteResponse> list(){
+    public List<ApartmentDto> list(){
         return favoriteService.list(currentBuyer.get());
     }
 
     @PostMapping("/{apartmentId}")
-    public List<FavoriteResponse> add(@PathVariable Long apartmentId){
+    public List<ApartmentDto> add(@PathVariable Long apartmentId){
         return favoriteService.add(currentBuyer.get(), apartmentId);
     }
 
     @DeleteMapping("/{apartmentId}")
-    public List<FavoriteResponse> remove(@PathVariable Long apartmentId){
+    public List<ApartmentDto> remove(@PathVariable Long apartmentId){
         return favoriteService.remove(currentBuyer.get(), apartmentId);
     }
 

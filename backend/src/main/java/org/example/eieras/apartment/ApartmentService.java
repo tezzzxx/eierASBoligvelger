@@ -1,5 +1,6 @@
 package org.example.eieras.apartment;
 
+import org.example.eieras.common.ApartmentDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
