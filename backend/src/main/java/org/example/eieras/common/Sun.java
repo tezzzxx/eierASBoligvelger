@@ -3,7 +3,7 @@ package org.example.eieras.common;
 public enum Sun {
     MORNING(6, 13),
     ALL_DAY(8, 19),
-    EVENING(13, 21);
+    EVENING(15, 21);
 
     private final int fromHour;
     private final int toHour;
