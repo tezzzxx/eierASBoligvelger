@@ -4,7 +4,7 @@ import org.example.eieras.apartment.enums.ApartmentStatus;
 import org.example.eieras.common.Sun;
 
 public record ApartmentDto (
-        Long ApartmentId,
+        Long apartmentId,
         String unitNumber,
         long price,
         long marketPrice,
