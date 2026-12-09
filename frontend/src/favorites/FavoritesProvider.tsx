@@ -1,0 +1,36 @@
+import { useState, type ReactNode } from "react";
+import { FavoritesContext, MAX_FAVORITES } from "./context";
+import { no } from "../i18n/no";
+
+export default function FavoritesProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [message, setMessage] = useState("");
+
+  function isFavorite(id: number) {
+    return favorites.includes(id);
+  }
+
+  function toggleFavorite(id: number) {
+    if (isFavorite(id)) {
+      setFavorites(favorites.filter((f) => f !== id));
+      setMessage("");
+    } else if (favorites.length >= MAX_FAVORITES) {
+      setMessage(no.favorite.max);
+    } else {
+      setFavorites([...favorites, id]);
+      setMessage("");
+    }
+  }
+
+  return (
+    <FavoritesContext.Provider
+      value={{ favorites, isFavorite, toggleFavorite, message }}
+    >
+      {children}
+    </FavoritesContext.Provider>
+  );
+}

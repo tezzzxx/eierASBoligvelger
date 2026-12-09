@@ -1,0 +1,107 @@
+/* ---- Startside (1.1 + 1.2) ---- */
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  padding-bottom: calc(var(--space-l) + env(safe-area-inset-bottom));
+}
+
+.start__hero {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: var(--space-l) var(--space);
+}
+
+.start__notice {
+  display: inline-block;
+  background: rgb(255 255 255 / 0.15);
+  border-radius: var(--radius-small);
+  padding: var(--space-xs) var(--space-s);
+  margin: 0 0 var(--space-s);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.start__hero h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 0 0 var(--space-s);
+}
+
+.start__deadline {
+  margin: 0;
+}
+
+.start__deadline strong {
+  color: var(--color-savings);
+}
+
+.start__how {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+.start__how h2 {
+  font-size: 1.15rem;
+  margin: 0 0 var(--space);
+}
+
+.start__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+
+.start__step {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+}
+
+.start__step p {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-muted);
+}
+
+.start__number {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.start__note {
+  margin: var(--space) 0 0;
+  padding: var(--space-s) var(--space);
+  background: var(--color-savings);
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.start__cta {
+  display: block;
+  text-align: center;
+  padding: var(--space);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  min-height: 44px;
+}
+
+.start__cta:hover {
+  background: var(--color-primary-hover);
+}

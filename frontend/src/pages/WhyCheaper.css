@@ -1,0 +1,182 @@
+/* «Hvorfor er det billigere?» (/leilighet/:id/hvorfor) – etter Figma 4.2 */
+.why {
+  --why-blue: #2448ff;
+  --why-blue-hover: #1a38d6;
+  --why-yellow: #ffdf4f;
+  --why-yellow-light: #fff2b0;
+  --why-dark: #111111;
+  --why-orange: #f39a3c;
+  --why-grey: #a9abb3;
+  --why-tile: #f2f3f6;
+  --why-line: #e6e7ec;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: var(--space);
+}
+
+.why__back {
+  color: var(--why-blue);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.why__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.why__intro {
+  margin: -4px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* Bokser */
+.why__box {
+  background: #fff;
+  border: 1px solid var(--why-line);
+  border-radius: 14px;
+  padding: var(--space);
+}
+.why__box h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.why__box p { margin: 0; font-size: 0.85rem; }
+
+.why__box--yellow { background: var(--why-yellow); border-color: var(--why-yellow); }
+.why__box--grey { background: var(--color-link-bg); border-color: var(--color-link-bg); }
+.why__box--grey p { color: #3a3a3a; }
+
+/* Søyler */
+.why__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.why__bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+.why__bar-labels:not(:first-child) { margin-top: 8px; }
+
+.why__bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+}
+.why__seg { border-radius: 3px; }
+.why__seg--build { width: var(--build); background: var(--why-dark); }
+.why__seg--profit { width: var(--profit); background: var(--why-orange); }
+.why__seg--broker { width: var(--broker); background: var(--why-grey); }
+
+/* Fargeforklaring */
+.why__legend {
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+}
+.why__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.why__legend li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.why__legend--build::before { background: var(--why-dark); }
+.why__legend--profit::before { background: var(--why-orange); }
+.why__legend--broker::before { background: var(--why-grey); }
+
+.why__note {
+  background: var(--why-yellow-light);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.why__box .why__note p { font-size: 0.75rem; }
+
+/* Nummererte steg med gule sirkler */
+.why__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.why__steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 34px;
+}
+.why__steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--why-yellow);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.why__steps strong { display: block; font-size: 0.85rem; }
+.why__box .why__steps p { font-size: 0.8rem; color: var(--color-muted); }
+
+/* Begreper */
+.why__terms { margin: 0; }
+.why__terms dt { font-size: 0.85rem; font-weight: 700; }
+.why__terms dd {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+.why__box p.why__footnote { font-size: 0.7rem; color: var(--color-muted); }
+
+/* Blå hovedknapp */
+.why__button {
+  margin-top: 4px;
+  display: block;
+  text-align: center;
+  border-radius: 12px;
+  padding: 14px var(--space);
+  background: var(--why-blue);
+  color: #fff;
+  font-weight: 700;
+}
+.why__button:hover { background: var(--why-blue-hover); }
+
+/* ---- Bred skjerm: to kolonner ---- */
+@media (min-width: 900px) {
+  .why {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-l);
+    row-gap: var(--space);
+    align-items: start;
+  }
+  .why__back, .why__title, .why__intro, .why__button { grid-column: 1 / -1; }
+  .why__intro { max-width: 640px; font-size: 1rem; }
+  .why__box { padding: var(--space-l); }
+  .why__box h2 { font-size: 1.1rem; }
+  .why__button { justify-self: start; padding-inline: 40px; }
+}

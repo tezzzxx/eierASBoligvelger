@@ -1,0 +1,37 @@
+-- 32 testkjøpere, køplass 1-32
+
+INSERT INTO buyer (bankid_subject, first_name, last_name, queue_position, role) VALUES
+('test-buyer-1',  'Kari',      'Nordmann',  1,  'BUYER'),
+('test-buyer-2',  'Ola',       'Hansen',    2,  'BUYER'),
+('test-buyer-3',  'Ingrid',    'Johansen',  3,  'BUYER'),
+('test-buyer-4',  'Lars',      'Olsen',     4,  'BUYER'),
+('test-buyer-5',  'Sofie',     'Larsen',    5,  'BUYER'),
+('test-buyer-6',  'Jonas',     'Andersen',  6,  'BUYER'),
+('test-buyer-7',  'Emma',      'Pedersen',  7,  'BUYER'),
+('test-buyer-8',  'Henrik',    'Nilsen',    8,  'BUYER'),('test-buyer-8',  'Henrik',    'Nilsen',    8,  'BUYER'),
+('test-buyer-9',  'Nora',      'Kristiansen', 9, 'BUYER'),
+('test-buyer-10', 'Magnus',    'Jensen',    10, 'BUYER'),
+('test-buyer-11', 'Ida',       'Karlsen',   11, 'BUYER'),
+('test-buyer-12', 'Mathias',   'Johnsen',   12, 'BUYER'),
+('test-buyer-13', 'Thea',      'Pettersen', 13, 'BUYER'),
+('test-buyer-14', 'Elias',     'Eriksen',   14, 'BUYER'),
+('test-buyer-15', 'Maja',      'Berg',      15, 'BUYER'),
+('test-buyer-16', 'Sander',    'Haugen',    16, 'BUYER'),
+('test-buyer-17', 'Sara',      'Hagen',     17, 'BUYER'),
+('test-buyer-18', 'Kristian',  'Johannessen', 18, 'BUYER'),
+('test-buyer-19', 'Julie',     'Andreassen', 19, 'BUYER'),
+('test-buyer-20', 'Adrian',    'Jacobsen',  20, 'BUYER'),
+('test-buyer-21', 'Hanna',     'Dahl',      21, 'BUYER'),
+('test-buyer-22', 'Emil',      'Jørgensen', 22, 'BUYER'),
+('test-buyer-23', 'Ella',      'Halvorsen', 23, 'BUYER'),
+('test-buyer-24', 'Martin',    'Henriksen', 24, 'BUYER'),
+('test-buyer-25', 'Live',      'Lund',      25, 'BUYER'),
+('test-buyer-26', 'Tobias',    'Sørensen',  26, 'BUYER'),
+('test-buyer-27', 'Vilde',     'Jakobsen',  27, 'BUYER'),
+('test-buyer-28', 'Aksel',     'Moen',      28, 'BUYER'),
+('test-buyer-29', 'Selma',     'Gundersen', 29, 'BUYER'),
+('test-buyer-30', 'Johannes',  'Iversen',   30, 'BUYER'),
+('test-buyer-31', 'Frida',     'Strand',    31, 'BUYER'),
+('test-buyer-32', 'Oskar',     'Solberg',   32, 'BUYER')
+ON CONFLICT DO NOTHING;
+

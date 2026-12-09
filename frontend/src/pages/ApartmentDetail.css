@@ -1,0 +1,198 @@
+/* Leilighetsside (/leilighet/:id) – etter Figma «3 Leilighet» */
+.detail {
+  --detail-blue: #2448ff;
+  --detail-blue-hover: #1a38d6;
+  --detail-yellow: #ffdf4f;
+  --detail-yellow-light: #fff2b0;
+  --detail-dark: #111111;
+  --detail-tile: #f2f3f6;
+  --detail-line: #e6e7ec;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: var(--space);
+}
+
+.detail__back {
+  color: var(--detail-blue);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.detail__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.detail__meta {
+  margin: -10px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* Gul spareboks */
+.detail__savings {
+  background: var(--detail-yellow);
+  border-radius: 14px;
+  padding: var(--space);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.detail__savings p { margin: 0; }
+.detail__savings-label { font-size: 0.8rem; font-weight: 600; }
+.detail__savings-amount { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+.detail__savings-monthly { font-size: 0.8rem; margin-bottom: 4px !important; }
+
+.detail__price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--detail-yellow-light);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+.detail__price-row--dark { background: var(--detail-dark); color: #fff; }
+
+.detail__why {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Hvite kort med ramme */
+.detail__card {
+  background: #fff;
+  border: 1px solid var(--detail-line);
+  border-radius: 14px;
+  padding: var(--space);
+}
+.detail__card h2 { font-size: 0.95rem; font-weight: 700; margin: 0 0 8px; }
+.detail__card p { margin: 0; font-size: 0.85rem; }
+
+/* Sol-stolpe: skala 06–22 */
+.detail__sun-bar {
+  position: relative;
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 5px;
+  background: var(--detail-tile);
+}
+.detail__sun-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--to) 0 var(--from);
+  border-radius: 5px;
+  background: var(--detail-yellow);
+}
+.detail__sun-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.65rem;
+  color: var(--color-muted);
+}
+
+/* Grå fakta-bokser, 2 x 2 */
+.detail__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.detail__facts > div {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--detail-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.detail__facts span { font-size: 0.75rem; color: var(--color-muted); }
+.detail__facts strong { font-size: 0.9rem; }
+
+/* Plassering i bygget, 5 etasjer x 3 */
+.detail__building {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.detail__building span {
+  text-align: center;
+  font-size: 0.7rem;
+  padding: 4px 0;
+  border-radius: 6px;
+  background: var(--detail-tile);
+  color: var(--color-muted);
+}
+.detail__building span.is-current {
+  background: var(--detail-blue);
+  color: #fff;
+  font-weight: 700;
+}
+.detail__card p.detail__building-note { font-size: 0.7rem; color: var(--color-muted); }
+
+.detail__message {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-favorite);
+  font-weight: 600;
+}
+
+/* Blå hovedknapp */
+.detail__favorite {
+  margin-top: 4px;
+  border: none;
+  border-radius: 12px;
+  padding: 14px var(--space);
+  background: var(--detail-blue);
+  color: #fff;
+  font-weight: 700;
+}
+.detail__favorite:hover { background: var(--detail-blue-hover); }
+.detail__favorite[aria-pressed="true"] {
+  background: #fff;
+  color: var(--detail-blue);
+  box-shadow: inset 0 0 0 2px var(--detail-blue);
+}
+
+/* ---- Bred skjerm: to kolonner ---- */
+@media (min-width: 900px) {
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "back     back"
+      "title    title"
+      "meta     meta"
+      "savings  sun"
+      "savings  building"
+      "facts    building"
+      "message  building"
+      "favorite building";
+    grid-template-rows: auto auto auto auto auto auto auto 1fr;
+    column-gap: var(--space-l);
+    row-gap: var(--space);
+    align-items: start;
+    background: none;
+  }
+  .detail__back { grid-area: back; }
+  .detail__title { grid-area: title; }
+  .detail__meta { grid-area: meta; margin-top: -12px; font-size: 0.95rem; }
+  .detail__savings { grid-area: savings; padding: var(--space-l); }
+  .detail__card--sun { grid-area: sun; }
+  .detail__facts { grid-area: facts; }
+  .detail__card--building { grid-area: building; }
+  .detail__message { grid-area: message; }
+  .detail__favorite { grid-area: favorite; justify-self: start; padding-inline: 40px; }
+
+  .detail__savings-amount { font-size: 2.25rem; }
+
+
+  .detail__building span { padding: 8px 0; font-size: 0.8rem; }
+}
