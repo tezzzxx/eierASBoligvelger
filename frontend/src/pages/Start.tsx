@@ -34,7 +34,7 @@ export default function Start() {
         <p className="start__note">{no.start.notGuaranteed}</p>
       </section>
 
-      <Link to="/boliger" className="start__cta">
+      <Link to="/bygget" className="start__cta">
         {no.start.cta} ›
       </Link>
     </main>

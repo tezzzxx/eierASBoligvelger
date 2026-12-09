@@ -10,6 +10,7 @@ import Favorites from "./pages/Favorites";
 import Ranking from "./pages/Ranking";
 import Confirm from "./pages/Confirm";
 import Receipt from "./pages/Receipt";
+import Building from "./pages/Building";
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Start />} />
+            <Route path="/bygget" element={<Building />} />
             <Route path="/boliger" element={<ApartmentList />} />
             <Route path="/leilighet/:id" element={<ApartmentDetail />} />
             <Route path="/leilighet/:id/hvorfor" element={<WhyCheaper />} />
