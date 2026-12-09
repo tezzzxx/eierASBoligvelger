@@ -15,7 +15,9 @@ public record ApartmentDto (
         int floor,
         Sun sun,
         String view,
-        ApartmentStatus status
+        ApartmentStatus status,
+        String county,
+        String municipality
 ){
 
     public static ApartmentDto from (Apartment apartment){
@@ -34,7 +36,9 @@ public record ApartmentDto (
                 apartment.getFloor(),
                 apartment.getSun(),
                 apartment.getView(),
-                apartment.getStatus()
+                apartment.getStatus(),
+                apartment.getProject().getCounty(),
+                apartment.getProject().getMunicipality()
         );
     }
 }
