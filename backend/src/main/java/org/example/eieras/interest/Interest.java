@@ -5,6 +5,7 @@ import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.example.eieras.apartment.Apartment;
 import org.example.eieras.buyer.Buyer;
 
@@ -32,6 +33,7 @@ public class Interest {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Setter
     @Column(name = "rank_position")
     private Integer rankPosition;
 
@@ -41,7 +43,4 @@ public class Interest {
         this.createdAt = Instant.now();
     }
 
-    public void setRankPosition(Integer rankPosition){
-        this.rankPosition = rankPosition;
-    }
 }
