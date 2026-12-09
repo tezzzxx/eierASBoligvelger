@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getApartments } from "../api/apartments";
+import { submitRanking } from "../api/interests";
 import { no, formatKr } from "../i18n/no";
 import type { Apartment } from "../types";
 import { useFavorites } from "../favorites/useFavorites";
@@ -12,6 +13,7 @@ export default function Confirm() {
   const { favorites } = useFavorites();
   const [apartments, setApartments] = useState<Apartment[]>([]);
   const [checked, setChecked] = useState(false);
+  const [sending, setSending] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -30,6 +32,13 @@ export default function Confirm() {
       </main>
     );
   }
+
+  const handleSend = async () => {
+    setSending(true);
+    const ok = await submitRanking(favorites);
+    if (!ok) console.warn("Innsending feilet, backend svarer ikke");
+    navigate("/kvittering");
+  };
 
   return (
     <main className="ranking">
@@ -74,10 +83,11 @@ export default function Confirm() {
       <button
         type="button"
         className="start__cta confirm__send"
-        disabled={!checked}
-        onClick={() => navigate("/kvittering")}
+        disabled={!checked || sending}
+        aria-busy={sending}
+        onClick={handleSend}
       >
-        {no.confirm.send}
+        {sending ? "Sender …" : no.confirm.send}
       </button>
     </main>
   );
