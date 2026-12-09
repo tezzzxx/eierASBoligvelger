@@ -1,7 +1,7 @@
-package org.example.eieras.apartment;
+package org.example.eieras.common;
 
+import org.example.eieras.apartment.Apartment;
 import org.example.eieras.apartment.enums.ApartmentStatus;
-import org.example.eieras.common.Sun;
 
 public record ApartmentDto (
         Long apartmentId,

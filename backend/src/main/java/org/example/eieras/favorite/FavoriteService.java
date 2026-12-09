@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.eieras.apartment.Apartment;
 import org.example.eieras.apartment.ApartmentRepo;
 import org.example.eieras.buyer.Buyer;
+import org.example.eieras.common.ApartmentDto;
 import org.example.eieras.common.ApiException;
 import org.example.eieras.interest.Interest;
 import org.example.eieras.interest.InterestRepo;
@@ -22,14 +23,14 @@ public class FavoriteService{
     private final ApartmentRepo apartmentRepo;
 
     @Transactional(readOnly = true)
-    public List<FavoriteResponse> list(Buyer buyer){
+    public List<ApartmentDto> list(Buyer buyer){
         return interestRepo.findByBuyerOrderByCreatedAtAsc(buyer).stream()
-                .map(interest -> FavoriteResponse.from(interest.getApartment()))
+                .map(interest -> ApartmentDto.from(interest.getApartment()))
                 .toList();
     }
 
     @Transactional
-    public List<FavoriteResponse> add(Buyer buyer, Long apartmentId){
+    public List<ApartmentDto> add(Buyer buyer, Long apartmentId){
         Apartment apartment = findApartment(apartmentId);
 
         if(interestRepo.existsByBuyerAndApartment(buyer, apartment)){
@@ -44,7 +45,7 @@ public class FavoriteService{
     }
 
     @Transactional
-    public List<FavoriteResponse> remove(Buyer buyer, Long apartmentId){
+    public List<ApartmentDto> remove(Buyer buyer, Long apartmentId){
         interestRepo.deleteByBuyerAndApartment(buyer, findApartment(apartmentId));
         return list(buyer);
     }
