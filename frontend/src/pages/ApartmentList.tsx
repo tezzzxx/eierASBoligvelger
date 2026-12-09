@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getApartments } from "../api/apartments";
 import { no } from "../i18n/no";
 import type { Apartment } from "../types";
 import ApartmentCard from "../components/ApartmentCard";
 import { useFavorites } from "../favorites/useFavorites";
-import { MAX_FAVORITES } from "../favorites/context";
+import { MAX_FAVORITES, MIN_FAVORITES } from "../favorites/context";
 
 export default function ApartmentList() {
   const [apartments, setApartments] = useState<Apartment[]>([]);
@@ -49,6 +49,12 @@ export default function ApartmentList() {
         <p role="alert" className="alert">
           {message}
         </p>
+      )}
+
+      {favorites.length >= MIN_FAVORITES && (
+        <Link to="/rangering" className="start__cta">
+          {no.list.toRanking} ›
+        </Link>
       )}
 
       <ul className="apartment-grid">

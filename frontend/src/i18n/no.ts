@@ -33,6 +33,17 @@ export const no = {
     compareGo: "Sammenlign",
     compareCancel: "Avbryt",
     compareMax: "Du kan sammenligne 2 om gangen. Fjern en først.",
+    toRanking: "Sett i rekkefølge",
+  },
+  ranking: {
+    title: "Sett favorittene i rekkefølge",
+    intro: "Nr. 1 er den du helst vil ha. Bruk pilene for å flytte.",
+    choice: "valg",
+    moveUp: "Flytt opp",
+    moveDown: "Flytt ned",
+    tooFew: "Du må ha minst 2 favoritter for å rangere.",
+    backToList: "‹ Tilbake til boligene",
+    next: "Gå videre",
   },
   apartment: {
     unit: "Leilighet",

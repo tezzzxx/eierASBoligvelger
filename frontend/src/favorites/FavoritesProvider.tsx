@@ -26,9 +26,19 @@ export default function FavoritesProvider({
     }
   }
 
+  function moveFavorite(id: number, direction: "up" | "down") {
+    const index = favorites.indexOf(id);
+    const target = direction === "up" ? index - 1 : index + 1;
+    if (index === -1 || target < 0 || target >= favorites.length) return;
+
+    const next = [...favorites];
+    [next[index], next[target]] = [next[target], next[index]];
+    setFavorites(next);
+  }
+
   return (
     <FavoritesContext.Provider
-      value={{ favorites, isFavorite, toggleFavorite, message }}
+      value={{ favorites, isFavorite, toggleFavorite, moveFavorite, message }}
     >
       {children}
     </FavoritesContext.Provider>
