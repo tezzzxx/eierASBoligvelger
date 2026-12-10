@@ -39,7 +39,7 @@ INSERT INTO project (name, address, county, municipality, selection_deadline)
 SELECT 'Lindeløkka', 'Lindeveien 12, 0480 Oslo', 'Oslo', 'Oslo', TIMESTAMP '2026-12-31 23:59:00'
     WHERE NOT EXISTS (SELECT 1 FROM project WHERE name = 'Lindeløkka');
 
--- 15 leiligheter: A = vest/kveldssol, B = sør/hele dagen, C = øst/morgensol
+-- 18 leiligheter: A = vest/kveldssol, B = sør/hele dagen, C = øst/morgensol, D = hjørne/hele dagen (3 soverom)
 INSERT INTO apartment (project_id, unit_number, price, market_price, size_sqm, rooms, floor, sun, view, status)
 SELECT p.project_id, v.unit_number, v.price, v.market_price, v.size_sqm, v.rooms, v.floor, v.sun, v.view, 'AVAILABLE'
 FROM project p
@@ -47,18 +47,21 @@ FROM project p
                          ('101', 5300000, 6200000, 52, 2, 1, 'EVENING', 'Bakgård'),
                          ('102', 7060000, 8260000, 68, 3, 1, 'ALL_DAY', 'Bakgård'),
                          ('103', 7250000, 8480000, 74, 3, 1, 'MORNING', 'Bakgård'),
+                         ('104', 8690000, 10170000, 85, 4, 1, 'ALL_DAY', 'Bakgård'),
                          ('201', 5520000, 6460000, 52, 2, 2, 'EVENING', 'Hage'),
                          ('202', 7350000, 8600000, 68, 3, 2, 'ALL_DAY', 'Hage'),
                          ('203', 7550000, 8830000, 74, 3, 2, 'MORNING', 'Hage'),
                          ('301', 5730000, 6700000, 52, 2, 3, 'EVENING', 'Park'),
                          ('302', 7640000, 8940000, 68, 3, 3, 'ALL_DAY', 'Park'),
                          ('303', 7840000, 9170000, 74, 3, 3, 'MORNING', 'Park'),
+                         ('304', 9290000, 10870000, 85, 4, 3, 'ALL_DAY', 'Park'),
                          ('401', 5950000, 6960000, 52, 2, 4, 'EVENING', 'Park og by'),
                          ('402', 7930000, 9280000, 68, 3, 4, 'ALL_DAY', 'Park og by'),
                          ('403', 8140000, 9520000, 74, 3, 4, 'MORNING', 'Park og by'),
                          ('501', 6170000, 7220000, 52, 2, 5, 'EVENING', 'Utsikt over byen'),
                          ('502', 8220000, 9620000, 68, 3, 5, 'ALL_DAY', 'Utsikt over byen'),
-                         ('503', 8440000, 9870000, 74, 3, 5, 'MORNING', 'Utsikt over byen')
+                         ('503', 8440000, 9870000, 74, 3, 5, 'MORNING', 'Utsikt over byen'),
+                         ('504', 9890000, 11570000, 85, 4, 5, 'ALL_DAY', 'Utsikt over byen')
 ) AS v(unit_number, price, market_price, size_sqm, rooms, floor, sun, view)
 WHERE p.name = 'Lindeløkka'
     ON CONFLICT (project_id, unit_number) DO NOTHING;
