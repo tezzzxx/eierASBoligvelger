@@ -32,7 +32,7 @@ export default function ApartmentCard({
       </div>
 
       <p className="apartment-card__meta">
-        {a.rooms} {no.apartment.rooms} · {a.areaSqm} m² · {a.floor}.{" "}
+        {a.rooms - 1} soverom · {a.areaSqm} m² · {a.floor}.{" "}
         {no.apartment.floor} · {no.sun[a.sun]}
       </p>
 
