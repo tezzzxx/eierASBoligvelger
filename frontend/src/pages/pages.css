@@ -105,6 +105,14 @@
 .start__cta:hover {
   background: var(--color-primary-hover);
 }
+
+.start__error {
+  margin: 0;
+  padding: var(--space);
+  background: var(--color-card);
+  border: 1px solid var(--color-favorite);
+  border-radius: var(--radius);
+}
 /* ---- Rangering (5.1) ---- */
 .ranking {
   display: flex;
