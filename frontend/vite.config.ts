@@ -12,6 +12,10 @@ export default defineConfig({
           proxy.on("proxyReq", (proxyReq) => proxyReq.removeHeader("origin"));
         },
       },
+      "/oauth2": {
+        target: "http://localhost:8080",
+        changeOrigin: true,
+      },
     },
   },
 });

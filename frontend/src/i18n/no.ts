@@ -2,6 +2,11 @@ import type { Sun } from "../types";
 
 export const no = {
   appName: "Boligvelgeren",
+  auth: {
+    login: "Logg inn med BankID",
+    logout: "Logg ut",
+    failed: "Innloggingen ble ikke fullført. Prøv igjen, eller kom tilbake litt senere.",
+  },
   start: {
     notice: "Nå kan du velge bolig",
     intro: "Du har fått tilbud om å velge bolig i",
