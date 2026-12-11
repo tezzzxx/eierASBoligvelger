@@ -4,6 +4,8 @@ import { getApartment } from "../api/apartments";
 import { no, formatKr } from "../i18n/no";
 import type { Apartment, Sun } from "../types";
 import { useFavorites } from "../favorites/useFavorites";
+import Gallery from "../components/Gallery";
+import { floorPlanFor, imagesFor } from "../images";
 import "./ApartmentDetail.css";
 
 // Omtrentlig solvindu per solforhold (klokketimer)
@@ -17,9 +19,6 @@ const DAY_END = 22;
 
 // Retning ut fra plassering: 01 vest, 02 hjørnet mot sør-vest, 03 øst
 const ORIENTATION: Record<string, string> = { "1": "Vest", "2": "Hjørne sør-vest", "3": "Øst" };
-
-const FLOORS = [5, 4, 3, 2, 1];
-const COLUMNS = ["01", "02", "03"];
 
 // Lavere lån per måned: 5 % rente, 30 år
 const monthlyLower = (amount: number) => {
@@ -36,6 +35,7 @@ export default function ApartmentDetail() {
   const { id } = useParams();
   const [apartment, setApartment] = useState<Apartment>();
   const { isFavorite, toggleFavorite, message } = useFavorites();
+  const [showGallery, setShowGallery] = useState(false);
 
   useEffect(() => {
     getApartment(Number(id)).then(setApartment);
@@ -51,6 +51,7 @@ export default function ApartmentDetail() {
     "--to": `${((DAY_END - sunTo) / span) * 100}%`,
   } as CSSProperties;
   const fav = isFavorite(a.id);
+  const bedrooms = a.rooms - 1;
 
   return (
     <main className="detail">
@@ -119,28 +120,30 @@ export default function ApartmentDetail() {
         </div>
       </div>
 
-      <section className="detail__card detail__card--building">
-        <h2>Plassering i bygget</h2>
-        <div className="detail__building">
-          {FLOORS.flatMap((f) =>
-            COLUMNS.map((c) => {
-              const unit = `${f}${c}`;
-              return (
-                <span
-                  key={unit}
-                  className={unit === a.unitNumber ? "is-current" : undefined}
-                  aria-current={unit === a.unitNumber ? "true" : undefined}
-                >
-                  {unit}
-                </span>
-              );
-            }),
-          )} 
-        </div>
-        <p className="detail__building-note">
-          Vest til venstre, øst til høyre. Hjørnet mot sør ligger i midten.
+      <section className="detail__card detail__card--plan">
+        <h2>Plantegning</h2>
+        <button type="button" className="detail__plan" onClick={() => setShowGallery(true)}>
+          <img
+            src={floorPlanFor(bedrooms)}
+            alt={`Plantegning for leilighet ${a.unitNumber}, ${bedrooms} soverom`}
+            onError={(e) => e.currentTarget.classList.add("is-missing")}
+          />
+        </button>
+        <p className="detail__plan-note">
+          Illustrasjon · {bedrooms} soverom · {a.areaSqm} m²
         </p>
+        <button type="button" className="detail__gallery-link" onClick={() => setShowGallery(true)}>
+          Se bilder av leilighet {a.unitNumber} ›
+        </button>
       </section>
+
+      {showGallery && (
+        <Gallery
+          title={`${no.apartment.unit} ${a.unitNumber}`}
+          images={imagesFor(bedrooms)}
+          onClose={() => setShowGallery(false)}
+        />
+      )}
 
       {message && (
         <p className="detail__message" role="alert">

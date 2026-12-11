@@ -187,7 +187,8 @@
   .detail__savings { grid-area: savings; padding: var(--space-l); }
   .detail__card--sun { grid-area: sun; }
   .detail__facts { grid-area: facts; }
-  .detail__card--building { grid-area: building; }
+  .detail__card--building,
+  .detail__card--plan { grid-area: building; }
   .detail__message { grid-area: message; }
   .detail__favorite { grid-area: favorite; justify-self: start; padding-inline: 40px; }
 
@@ -195,4 +196,41 @@
 
 
   .detail__building span { padding: 8px 0; font-size: 0.8rem; }
+}
+
+/* Plantegning og bilder (erstatter «Plassering i bygget») */
+.detail__plan {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.detail__plan img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--detail-line);
+  background: #fff;
+}
+.detail__plan img.is-missing {
+  min-height: 180px;
+  color: transparent; /* skjul alt-teksten til bildet finnes */
+}
+.detail__plan-note {
+  margin: 8px 0 4px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+.detail__gallery-link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-align: left;
 }
