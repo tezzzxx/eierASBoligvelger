@@ -20,7 +20,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 20px;
-  margin-bottom: var(--space-l);
+  margin-bottom: var(--space);
 }
 .pick__group {
   display: flex;
@@ -60,7 +60,8 @@
 }
 .pick__toggle {
   display: flex;
-  margin-left: auto;
+  width: fit-content;
+  margin-bottom: var(--space);
   padding: 3px;
   border-radius: 10px;
   background: #e9e9ef;
@@ -303,15 +304,40 @@
   cursor: not-allowed;
 }
 .pick__compare-link {
+  width: 100%;
   min-height: 44px;
-  margin-top: 4px;
-  padding: 0;
+  margin-top: 10px;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-link);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-link);
+  cursor: pointer;
+}
+.pick__compare-link:hover { background: var(--color-link-bg, #eef1ff); }
+.pick__compare-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-best-bg);
+  color: var(--color-best);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pick__compare-undo {
   border: 0;
   background: none;
   font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-link);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  text-decoration: underline;
   cursor: pointer;
 }
 
@@ -349,6 +375,12 @@
   color: var(--color-favorite);
 }
 
+/* Lista: 2 kort i bredden ved siden av panelet */
+.pick__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+  .pick__list { grid-template-columns: 1fr; }
+}
+
 /* PC: bygget til venstre, panel til høyre */
 @media (min-width: 900px) {
   .pick__layout.with-panel {
@@ -367,9 +399,6 @@
 @media (max-width: 899px) {
   .pick__filters {
     gap: 8px;
-  }
-  .pick__toggle {
-    margin-left: 0;
   }
   .pick__floor {
     grid-template-columns: 16px repeat(var(--cols, 3), minmax(0, 1fr));
@@ -419,7 +448,8 @@
     padding: 14px 16px;
   }
   .pick__panel.is-open .pick__plan,
-  .pick__panel.is-open .pick__compare-link {
+  .pick__panel.is-open .pick__compare-link,
+  .pick__panel.is-open .pick__compare-hint {
     display: none !important;
   }
   .pick__panel-meta {

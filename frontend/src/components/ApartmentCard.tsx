@@ -11,6 +11,9 @@ interface Props {
   onToggleFavorite: () => void;
   onCompare?: () => void;
   isCompared?: boolean;
+  // Når satt: klikk på kortet velger det (viser panelet) i stedet for å åpne siden
+  onSelect?: () => void;
+  isSelected?: boolean;
 }
 
 export default function ApartmentCard({
@@ -19,11 +22,22 @@ export default function ApartmentCard({
   onToggleFavorite,
   onCompare,
   isCompared = false,
+  onSelect,
+  isSelected = false,
 }: Props) {
   const a = apartment;
 
   return (
-    <Link to={`/leilighet/${a.id}`} className="apartment-card">
+    <Link
+      to={`/leilighet/${a.id}`}
+      className={`apartment-card ${isSelected ? "is-selected" : ""}`}
+      aria-current={isSelected || undefined}
+      onClick={(e) => {
+        if (!onSelect) return;
+        e.preventDefault();
+        onSelect();
+      }}
+    >
       <div className="apartment-card__top">
         <strong>
           {no.apartment.unit} {a.unitNumber}
