@@ -62,6 +62,9 @@ export const no = {
   receipt: {
     title: "Rangeringen er sendt inn",
     sentAt: "Sendt",
+    reference: "Kvitteringsnummer",
+    referenceHint: "Ta vare på nummeret. Du finner det også på Min side.",
+    missing: "Vi fant ingen innsending. Send inn rangeringen på nytt.",
     yourOrder: "Din rekkefølge",
     nextTitle: "Hva skjer nå?",
     nextSteps: [
@@ -94,7 +97,11 @@ export const no = {
   errors: {
     MAX_FAVORITES_REACHED: "Du kan ha maks 3 favoritter.",
     DEADLINE_PASSED: "Fristen har gått ut.",
-    UNAUTHORIZED: "Du må logge inn.",
+    UNAUTHORIZED: "Du må logge inn med BankID for å sende inn.",
+    RANKING_SIZE_INVALID: "Du må velge 2 eller 3 leiligheter.",
+    RANKING_DUPLICATE: "Samme leilighet kan ikke stå to ganger.",
+    APARTMENT_NOT_FOUND: "En av leilighetene finnes ikke lenger.",
+    NETWORK: "Fikk ikke kontakt med serveren. Sjekk nettet og prøv igjen.",
     UNKNOWN: "Noe gikk galt. Prøv igjen.",
   },
 };
