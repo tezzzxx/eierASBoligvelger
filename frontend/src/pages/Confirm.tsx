@@ -14,6 +14,7 @@ export default function Confirm() {
   const [apartments, setApartments] = useState<Apartment[]>([]);
   const [checked, setChecked] = useState(false);
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -35,9 +36,15 @@ export default function Confirm() {
 
   const handleSend = async () => {
     setSending(true);
-    const ok = await submitRanking(favorites);
-    if (!ok) console.warn("Innsending feilet, backend svarer ikke");
-    navigate("/kvittering");
+    setError("");
+    const res = await submitRanking(favorites);
+    if (!res.ok) {
+      // Bli på siden og vis feilen, ikke gå til kvittering
+      setError(res.message);
+      setSending(false);
+      return;
+    }
+    navigate("/kvittering", { state: res.result });
   };
 
   return (
@@ -57,7 +64,7 @@ export default function Confirm() {
                 {i + 1}. {no.ranking.choice}: {no.apartment.unit} {a.unitNumber}
               </strong>
               <span>
-                {a.rooms} {no.apartment.rooms} · {a.floor}. {no.apartment.floor}{" "}
+                {a.rooms - 1} soverom · {a.floor}. {no.apartment.floor}{" "}
                 · {formatKr(a.price)}
               </span>
             </div>
@@ -79,6 +86,12 @@ export default function Confirm() {
         />
         {no.confirm.checkbox}
       </label>
+
+      {error && (
+        <p className="alert" role="alert">
+          {error}
+        </p>
+      )}
 
       <button
         type="button"
