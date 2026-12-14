@@ -2,7 +2,6 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import FavoritesProvider from "./favorites/FavoritesProvider";
 import Layout from "./components/Layout";
 import Start from "./pages/Start";
-import ApartmentList from "./pages/ApartmentList";
 import ApartmentDetail from "./pages/ApartmentDetail";
 import WhyCheaper from "./pages/WhyCheaper";
 import ComparePage from "./pages/ComparePage";
@@ -20,7 +19,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Start />} />
             <Route path="/bygget" element={<Building />} />
-            <Route path="/boliger" element={<ApartmentList />} />
+            <Route path="/boliger" element={<Building />} />
             <Route path="/leilighet/:id" element={<ApartmentDetail />} />
             <Route path="/leilighet/:id/hvorfor" element={<WhyCheaper />} />
             <Route path="/sammenlign" element={<ComparePage />} />
