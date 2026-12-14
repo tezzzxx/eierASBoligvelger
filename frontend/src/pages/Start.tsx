@@ -1,11 +1,21 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { LOGIN_URL, useMe } from "../api/auth";
 import { no } from "../i18n/no";
 import { PROJECT } from "../project";
 import "./pages.css";
 
 export default function Start() {
+  const me = useMe();
+  const [params] = useSearchParams();
+
   return (
     <main className="start">
+      {params.has("error") && (
+        <p role="alert" className="start__error">
+          {no.auth.failed}
+        </p>
+      )}
+
       <section className="start__hero">
         <p className="start__notice">{no.start.notice}</p>
         <h1>
@@ -34,9 +44,16 @@ export default function Start() {
         <p className="start__note">{no.start.notGuaranteed}</p>
       </section>
 
-      <Link to="/bygget" className="start__cta">
-        {no.start.cta} ›
-      </Link>
+      {me && (
+        <Link to="/bygget" className="start__cta">
+          {no.start.cta} ›
+        </Link>
+      )}
+      {me === null && (
+        <a href={LOGIN_URL} className="start__cta">
+          {no.auth.login}
+        </a>
+      )}
     </main>
   );
 }

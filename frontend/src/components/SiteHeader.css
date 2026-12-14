@@ -38,6 +38,19 @@
 .site-header__nav a:hover { background: var(--color-bg); color: var(--color-text); }
 .site-header__nav a.is-active { color: var(--color-link); background: var(--color-link-bg); }
 
+.site-header__logout {
+  padding: var(--space-s) 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.site-header__logout:hover { background: var(--color-bg); }
+
 /* Hamburger – bare på smal skjerm */
 .site-header__burger {
   display: none;
