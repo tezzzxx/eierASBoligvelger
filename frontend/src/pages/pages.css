@@ -286,3 +286,17 @@
   gap: var(--space-xs);
   font-weight: 600;
 }
+
+.receipt__reference {
+  margin: 12px 0 0;
+  font-size: 1.1rem;
+}
+.receipt__reference strong {
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+}
+.receipt__reference-hint {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
