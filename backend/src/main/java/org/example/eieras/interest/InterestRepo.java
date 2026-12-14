@@ -15,4 +15,7 @@ public interface InterestRepo extends JpaRepository<Interest, Long> {
 
     void deleteByBuyerAndApartment(Buyer buyer, Apartment apartment);
 
+    void deleteByBuyer(Buyer buyer);
+
+
 }
