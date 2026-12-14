@@ -1,0 +1,43 @@
+.compare-with__label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin: 8px 0 6px;
+}
+.compare-with__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.compare-with__chip {
+  border: 1px solid var(--color-border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.compare-with__chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.compare-with__row { display: flex; gap: 8px; }
+.compare-with__row select {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  padding: 0 10px;
+  font: inherit;
+  background: #fff;
+}
+.compare-with__go {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.compare-with__go:disabled { opacity: 0.45; cursor: not-allowed; }
+.compare-with__heart { color: var(--color-favorite); }
