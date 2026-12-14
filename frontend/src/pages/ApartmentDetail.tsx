@@ -5,6 +5,7 @@ import { no, formatKr } from "../i18n/no";
 import type { Apartment, Sun } from "../types";
 import { useFavorites } from "../favorites/useFavorites";
 import Gallery from "../components/Gallery";
+import CompareWith from "../components/CompareWith";
 import { floorPlanFor, imagesFor } from "../images";
 import "./ApartmentDetail.css";
 
@@ -136,6 +137,8 @@ export default function ApartmentDetail() {
           Se bilder av leilighet {a.unitNumber} ›
         </button>
       </section>
+
+      <CompareWith current={a} />
 
       {showGallery && (
         <Gallery
