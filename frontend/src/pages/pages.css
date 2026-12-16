@@ -106,6 +106,28 @@
   background: var(--color-primary-hover);
 }
 
+.start__cta--secondary {
+  background: var(--color-card);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.start__cta--secondary:hover {
+  background: var(--color-link-bg);
+}
+
+.start__about {
+  margin: 0 0 var(--space-s);
+  opacity: 0.9;
+}
+
+.start__login-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
 .start__error {
   margin: 0;
   padding: var(--space);
