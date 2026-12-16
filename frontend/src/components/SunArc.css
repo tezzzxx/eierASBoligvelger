@@ -1,0 +1,11 @@
+.sun-arc { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px auto 0; }
+.sun-arc__day { fill: none; stroke: #d5d7e0; stroke-width: 3; stroke-dasharray: 4 6; }
+.sun-arc__sunny { fill: none; stroke: #ffc83d; stroke-width: 7; stroke-linecap: round; opacity: 0.85; }
+.sun-arc__tick { font-size: 12px; fill: #9a9aa5; text-anchor: middle; }
+.sun-arc__ground { stroke: #2b2b33; stroke-width: 2; }
+.sun-arc__block { fill: var(--color-primary, #2f3a8f); }
+.sun-arc__window { fill: #c9cdea; }
+.sun-arc__window.is-home { fill: var(--color-savings, #ffd84d); stroke: #fff; stroke-width: 1.5; }
+.sun-arc__dir { font-size: 14px; font-weight: 700; fill: #555; }
+.sun-arc__sun { fill: #ffc83d; stroke: #f5a524; stroke-width: 2; }
+.sun-arc__ray { stroke: #f5a524; stroke-width: 2.5; stroke-linecap: round; }

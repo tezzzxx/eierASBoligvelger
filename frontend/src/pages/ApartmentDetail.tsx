@@ -1,10 +1,11 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getApartment } from "../api/apartments";
 import { no, formatKr } from "../i18n/no";
 import type { Apartment, Sun } from "../types";
 import { useFavorites } from "../favorites/useFavorites";
 import Gallery from "../components/Gallery";
+import SunArc from "../components/SunArc";
 import CompareWith from "../components/CompareWith";
 import { floorPlanFor, imagesFor } from "../images";
 import "./ApartmentDetail.css";
@@ -15,11 +16,13 @@ const SUN_HOURS: Record<Sun, [number, number]> = {
   ALL_DAY: [10, 20],
   EVENING: [15, 21],
 };
-const DAY_START = 6;
-const DAY_END = 22;
 
 // Retning ut fra plassering: 01 vest, 02 hjørnet mot sør-vest, 03 øst
-const ORIENTATION: Record<string, string> = { "1": "Vest", "2": "Hjørne sør-vest", "3": "Øst" };
+const ORIENTATION: Record<string, string> = {
+  "1": "Vest",
+  "2": "Hjørne sør-vest",
+  "3": "Øst",
+};
 
 // Lavere lån per måned: 5 % rente, 30 år
 const monthlyLower = (amount: number) => {
@@ -28,9 +31,10 @@ const monthlyLower = (amount: number) => {
 };
 
 const formatMill = (n: number) =>
-  new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
-    n / 1_000_000,
-  ) + " mill.";
+  new Intl.NumberFormat("nb-NO", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(n / 1_000_000) + " mill.";
 
 export default function ApartmentDetail() {
   const { id } = useParams();
@@ -46,11 +50,6 @@ export default function ApartmentDetail() {
 
   const a = apartment;
   const [sunFrom, sunTo] = SUN_HOURS[a.sun];
-  const span = DAY_END - DAY_START;
-  const sunStyle = {
-    "--from": `${((sunFrom - DAY_START) / span) * 100}%`,
-    "--to": `${((DAY_END - sunTo) / span) * 100}%`,
-  } as CSSProperties;
   const fav = isFavorite(a.id);
   const bedrooms = a.rooms - 1;
 
@@ -64,8 +63,8 @@ export default function ApartmentDetail() {
         {no.apartment.unit} {a.unitNumber}
       </h1>
       <p className="detail__meta">
-        {a.rooms} {no.apartment.rooms} · {a.areaSqm} m² · {a.floor}. {no.apartment.floor} ·{" "}
-        {ORIENTATION[a.unitNumber.slice(-1)]}
+        {a.rooms} {no.apartment.rooms} · {a.areaSqm} m² · {a.floor}.{" "}
+        {no.apartment.floor} · {ORIENTATION[a.unitNumber.slice(-1)]}
       </p>
 
       <section className="detail__savings">
@@ -92,14 +91,12 @@ export default function ApartmentDetail() {
         <p>
           {no.sun[a.sun]}, ca. kl. {sunFrom}–{sunTo}
         </p>
-        <div className="detail__sun-bar" style={sunStyle} aria-hidden="true" />
-        <div className="detail__sun-scale" aria-hidden="true">
-          <span>06</span>
-          <span>10</span>
-          <span>14</span>
-          <span>18</span>
-          <span>22</span>
-        </div>
+        <SunArc
+          from={sunFrom}
+          to={sunTo}
+          floor={a.floor}
+          column={Number(a.unitNumber.slice(1))}
+        />
       </section>
 
       <div className="detail__facts">
@@ -113,7 +110,9 @@ export default function ApartmentDetail() {
         </div>
         <div>
           <span>Pris per m²</span>
-          <strong>{formatKr(Math.round(a.price / a.areaSqm / 1000) * 1000)}</strong>
+          <strong>
+            {formatKr(Math.round(a.price / a.areaSqm / 1000) * 1000)}
+          </strong>
         </div>
         <div>
           <span>Innflytting</span>
@@ -123,7 +122,11 @@ export default function ApartmentDetail() {
 
       <section className="detail__card detail__card--plan">
         <h2>Plantegning</h2>
-        <button type="button" className="detail__plan" onClick={() => setShowGallery(true)}>
+        <button
+          type="button"
+          className="detail__plan"
+          onClick={() => setShowGallery(true)}
+        >
           <img
             src={floorPlanFor(bedrooms)}
             alt={`Plantegning for leilighet ${a.unitNumber}, ${bedrooms} soverom`}
@@ -133,7 +136,11 @@ export default function ApartmentDetail() {
         <p className="detail__plan-note">
           Illustrasjon · {bedrooms} soverom · {a.areaSqm} m²
         </p>
-        <button type="button" className="detail__gallery-link" onClick={() => setShowGallery(true)}>
+        <button
+          type="button"
+          className="detail__gallery-link"
+          onClick={() => setShowGallery(true)}
+        >
           Se bilder av leilighet {a.unitNumber} ›
         </button>
       </section>
