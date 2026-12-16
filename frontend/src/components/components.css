@@ -7,6 +7,10 @@
   padding: var(--space);
   margin-bottom: var(--space-s);
 }
+.apartment-card.is-selected {
+  border: 2px solid var(--color-link, #2448ff);
+  box-shadow: 0 0 0 3px rgba(36, 72, 255, 0.12);
+}
 
 .apartment-card__top {
   display: flex;
