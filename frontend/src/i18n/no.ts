@@ -45,10 +45,12 @@ export const no = {
   },
   ranking: {
     title: "Sett favorittene i rekkefølge",
-    intro: "Nr. 1 er den du helst vil ha. Bruk pilene for å flytte.",
+    intro: "Nr. 1 er den du helst vil ha. Dra i ⠿ eller bruk pilene for å flytte.",
     choice: "valg",
     moveUp: "Flytt opp",
     moveDown: "Flytt ned",
+    drag: "Dra for å flytte",
+    movedTo: "er nå",
     tooFew: "Du må ha minst 2 favoritter for å rangere.",
     backToList: "‹ Tilbake til boligene",
     next: "Gå videre",

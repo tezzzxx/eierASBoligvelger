@@ -478,3 +478,8 @@
     padding: 10px var(--space);
   }
 }
+
+/* Mobil: filterknappene får anbefalt trykkhøyde */
+@media (max-width: 760px) {
+  .pick__chip { min-height: 44px; }
+}

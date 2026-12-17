@@ -223,6 +223,41 @@
   opacity: 0.3;
   cursor: default;
 }
+
+/* Dra og slipp + animasjon */
+.ranking__item {
+  position: relative;
+  transition: box-shadow 0.2s, background-color 0.4s;
+}
+.ranking__handle {
+  flex-shrink: 0;
+  min-width: 36px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: 1.4rem;
+  cursor: grab;
+  touch-action: none;
+  border-radius: var(--radius-small);
+}
+.ranking__handle:hover { background: var(--color-bg); color: var(--color-text); }
+.ranking__item.is-dragging {
+  z-index: 2;
+  box-shadow: 0 12px 28px rgba(20, 30, 90, 0.22);
+  background: #f7f8ff;
+}
+.ranking__item.is-dragging .ranking__handle { cursor: grabbing; }
+.ranking__item.is-moved { background: #fff8d6; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 /* ---- Bekreft (5.2) ---- */
 .confirm__deadline {
   margin: 0;

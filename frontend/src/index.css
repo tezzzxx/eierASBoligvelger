@@ -96,3 +96,14 @@ button {
   outline-offset: 2px;
 }
 
+
+/* ---- Mobil: større trykkflater (gjelder bare smal skjerm) ---- */
+@media (max-width: 760px) {
+  /* «‹ Tilbake»-lenka øverst på sidene */
+  main > a:first-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-right: 12px;
+  }
+}
