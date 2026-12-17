@@ -33,7 +33,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().permitAll())
                 .oauth2Login(login -> login
-                        .defaultSuccessUrl(frontendUrl + "/bygget", true)
+                        .defaultSuccessUrl(frontendUrl + "/", true)
                         .failureUrl(frontendUrl + "/?error")
                         .authorizationEndpoint(endpoint -> endpoint.authorizationRequestResolver(resolver))
                         .userInfoEndpoint(userInfo -> userInfo.oidcUserService(request -> {
