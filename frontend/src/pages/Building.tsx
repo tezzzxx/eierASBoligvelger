@@ -135,7 +135,9 @@ export default function Building() {
           </label>
         )}
 
-        <div className="pick__toggle" role="group" aria-label="Visning">
+      </div>
+
+        <div className="pick__toggle pick__toggle--row" role="group" aria-label="Visning">
           <button
             type="button"
             aria-pressed={view === "building"}
@@ -151,9 +153,8 @@ export default function Building() {
             Liste
           </button>
         </div>
-      </div>
 
-      <div className={`pick__layout ${view === "building" ? "with-panel" : ""}`}>
+      <div className="pick__layout with-panel">
         {view === "building" ? (
           <section aria-label="Bygget">
             <div className="pick__compass" aria-hidden="true">
@@ -235,7 +236,7 @@ export default function Building() {
             {sorted.length === 0 ? (
               <p className="pick__empty">Ingen leiligheter passer filtrene.</p>
             ) : (
-              <ul className="apartment-grid">
+              <ul className="apartment-grid pick__list">
                 {sorted.map((a) => (
                   <li key={a.id}>
                     <ApartmentCard
@@ -244,6 +245,8 @@ export default function Building() {
                       onToggleFavorite={() => toggleFavorite(a.id)}
                       isCompared={compareIds.includes(a.id)}
                       onCompare={() => toggleCompare(a.id)}
+                      onSelect={() => setSelectedId(a.id)}
+                      isSelected={selectedId === a.id}
                     />
                   </li>
                 ))}
@@ -252,77 +255,105 @@ export default function Building() {
           </section>
         )}
 
-        {view === "building" && (
-          <aside
-            className={`pick__panel ${selected ? "is-open" : ""}`}
-            aria-label="Valgt leilighet"
-          >
-            {selected ? (
-              <>
-                <div className="pick__panel-top">
-                  <h2>Leilighet {selected.unitNumber}</h2>
-                  <button
-                    type="button"
-                    className="pick__close"
-                    aria-label="Lukk"
-                    onClick={() => setSelectedId(null)}
-                  >
-                    ✕
-                  </button>
-                </div>
-                <p className="pick__panel-meta">
-                  {bedroomsOf(selected)} soverom · {selected.areaSqm} m² ·{" "}
-                  {selected.floor}. etasje · {no.sun[selected.sun]}
-                </p>
-                <div className="pick__savings">
-                  <span>Du sparer ca.</span>
-                  <strong>{formatKr(selected.savings)}</strong>
-                  <div className="pick__price">
-                    <span>Din pris</span>
-                    <b>{mill(selected.price)}</b>
-                  </div>
-                </div>
-                <img
-                  className="pick__plan"
-                  src={floorPlanFor(bedroomsOf(selected))}
-                  alt={`Plantegning, ${bedroomsOf(selected)} soverom`}
-                  onError={(e) => (e.currentTarget.style.display = "none")}
-                />
-                <div className="pick__actions">
-                  <button
-                    type="button"
-                    className={`pick__btn pick__btn--ghost ${isFavorite(selected.id) ? "is-favorite" : ""}`}
-                    aria-pressed={isFavorite(selected.id)}
-                    onClick={() => toggleFavorite(selected.id)}
-                  >
-                    {isFavorite(selected.id) ? "♥ Favoritt" : "♡ Favoritt"}
-                  </button>
-                  <Link
-                    to={`/leilighet/${selected.id}`}
-                    className="pick__btn pick__btn--primary"
-                  >
-                    Se leilighet ›
-                  </Link>
-                </div>
+        <aside
+          className={`pick__panel ${selected ? "is-open" : ""}`}
+          aria-label="Valgt leilighet"
+        >
+          {selected ? (
+            <>
+              <div className="pick__panel-top">
+                <h2>Leilighet {selected.unitNumber}</h2>
                 <button
                   type="button"
-                  className="pick__compare-link"
-                  aria-pressed={compareIds.includes(selected.id)}
-                  onClick={() => toggleCompare(selected.id)}
+                  className="pick__close"
+                  aria-label="Lukk"
+                  onClick={() => setSelectedId(null)}
                 >
-                  {compareIds.includes(selected.id)
-                    ? "✓ Valgt for sammenligning"
-                    : "⚖ Sammenlign med en annen"}
+                  ✕
                 </button>
-              </>
-            ) : (
-              <p className="pick__panel-empty">
-                Trykk på en leilighet i bygget for å se pris, besparelse og
-                plantegning her.
+              </div>
+              <p className="pick__panel-meta">
+                {bedroomsOf(selected)} soverom · {selected.areaSqm} m² ·{" "}
+                {selected.floor}. etasje · {no.sun[selected.sun]}
               </p>
-            )}
-          </aside>
-        )}
+              <div className="pick__savings">
+                <span>Du sparer ca.</span>
+                <strong>{formatKr(selected.savings)}</strong>
+                <div className="pick__price">
+                  <span>Din pris</span>
+                  <b>{mill(selected.price)}</b>
+                </div>
+              </div>
+              <img
+                className="pick__plan"
+                src={floorPlanFor(bedroomsOf(selected))}
+                alt={`Plantegning, ${bedroomsOf(selected)} soverom`}
+                onError={(e) => (e.currentTarget.style.display = "none")}
+              />
+              <div className="pick__actions">
+                <button
+                  type="button"
+                  className={`pick__btn pick__btn--ghost ${isFavorite(selected.id) ? "is-favorite" : ""}`}
+                  aria-pressed={isFavorite(selected.id)}
+                  onClick={() => toggleFavorite(selected.id)}
+                >
+                  {isFavorite(selected.id) ? "♥ Favoritt" : "♡ Favoritt"}
+                </button>
+                <Link
+                  to={`/leilighet/${selected.id}`}
+                  className="pick__btn pick__btn--primary"
+                >
+                  Se leilighet ›
+                </Link>
+              </div>
+              {(() => {
+                // En annen leilighet er allerede valgt: gå rett til sammenligning
+                const other = compareIds.find((c) => c !== selected.id);
+                if (other !== undefined && !compareIds.includes(selected.id)) {
+                  return (
+                    <button
+                      type="button"
+                      className="pick__compare-link"
+                      onClick={() =>
+                        navigate(`/sammenlign?a=${other}&b=${selected.id}`)
+                      }
+                    >
+                      ⚖ Sammenlign med {unitOf(other)} ›
+                    </button>
+                  );
+                }
+                if (compareIds.includes(selected.id)) {
+                  return (
+                    <div className="pick__compare-hint">
+                      <span>✓ Valgt. Trykk på en annen leilighet.</span>
+                      <button
+                        type="button"
+                        className="pick__compare-undo"
+                        onClick={() => toggleCompare(selected.id)}
+                      >
+                        Angre
+                      </button>
+                    </div>
+                  );
+                }
+                return (
+                  <button
+                    type="button"
+                    className="pick__compare-link"
+                    onClick={() => toggleCompare(selected.id)}
+                  >
+                    ⚖ Sammenlign med en annen
+                  </button>
+                );
+              })()}
+            </>
+          ) : (
+            <p className="pick__panel-empty">
+              Trykk på en leilighet for å se pris, besparelse og plantegning
+              her.
+            </p>
+          )}
+        </aside>
       </div>
 
       <div className="pick__bar" role="region" aria-label="Dine valg">

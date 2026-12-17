@@ -10,6 +10,8 @@ export const no = {
   start: {
     notice: "Nå kan du velge bolig",
     intro: "Du har fått tilbud om å velge bolig i",
+    about:
+      "Her kan du se de ledige leilighetene, sammenligne dem og sende inn hvilke du ønsker deg mest.",
     deadlineLabel: "Frist for å sende inn",
     howTitle: "Slik fungerer det",
     steps: [
@@ -29,6 +31,7 @@ export const no = {
     notGuaranteed:
       "Førstevalget ditt er ikke garantert. Derfor er det lurt å velge flere favoritter.",
     cta: "Se boligene",
+    loginHint: "Du kan se boligene uten å logge inn. BankID trengs først når du skal sende inn.",
   },
   list: {
     title: "Velg bolig",
