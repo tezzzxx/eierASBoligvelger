@@ -10,6 +10,12 @@ import "./pages.css";
 
 const GAP = 8; // samme som gap i .ranking__list (var(--space-s))
 
+const swap = (ids: number[], i: number, j: number) => {
+  const next = [...ids];
+  [next[i], next[j]] = [next[j], next[i]];
+  return next;
+};
+
 const reducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
@@ -51,7 +57,7 @@ export default function Ranking() {
   }, [favorites, apartments, dragId]);
 
   function move(a: Apartment, direction: "up" | "down") {
-    const index = favorites.indexOf(a.id);
+    const index = order.current.indexOf(a.id);
     const newPlace = direction === "up" ? index : index + 2;
     moveFavorite(a.id, direction);
     setMovedId(a.id);
@@ -60,37 +66,67 @@ export default function Ranking() {
     highlightTimer.current = window.setTimeout(() => setMovedId(null), 700);
   }
 
-  // Dra og slipp med mus eller finger
+  // Dra og slipp med mus eller finger.
+  // Vi lytter på hele vinduet, ikke bare på grepet: når React flytter kortet i
+  // lista mister grepet «pointer capture», og da kom aldri slipp-hendelsen frem.
+  const order = useRef<number[]>(favorites);
+  const moveRef = useRef(move);
+  useLayoutEffect(() => {
+    order.current = favorites;
+    moveRef.current = move;
+  });
+
   function onPointerDown(e: PointerEvent<HTMLButtonElement>, id: number) {
-    e.currentTarget.setPointerCapture(e.pointerId);
+    e.preventDefault();
     originY.current = e.clientY;
     setDragId(id);
     setDragDy(0);
   }
 
-  function onPointerMove(e: PointerEvent<HTMLButtonElement>, a: Apartment) {
-    if (dragId !== a.id) return;
-    let dy = e.clientY - originY.current;
-    const index = favorites.indexOf(a.id);
-    const next = items.current.get(favorites[index + 1]);
-    const prev = items.current.get(favorites[index - 1]);
+  useEffect(() => {
+    if (dragId === null) return;
 
-    if (next && dy > next.offsetHeight / 2) {
-      move(a, "down");
-      originY.current += next.offsetHeight + GAP;
-      dy -= next.offsetHeight + GAP;
-    } else if (prev && dy < -prev.offsetHeight / 2) {
-      move(a, "up");
-      originY.current -= prev.offsetHeight + GAP;
-      dy += prev.offsetHeight + GAP;
+    function onMove(e: globalThis.PointerEvent) {
+      if (dragId === null) return;
+      const a = apartments.find((x) => x.id === dragId);
+      if (!a) return;
+      let dy = e.clientY - originY.current;
+
+      // Flytt så mange plasser som trengs, også når man drar fort
+      for (;;) {
+        const ids = order.current;
+        const index = ids.indexOf(dragId);
+        const next = items.current.get(ids[index + 1]);
+        const prev = items.current.get(ids[index - 1]);
+        if (next && dy > next.offsetHeight / 2) {
+          moveRef.current(a, "down");
+          order.current = swap(ids, index, index + 1);
+          originY.current += next.offsetHeight + GAP;
+          dy -= next.offsetHeight + GAP;
+        } else if (prev && dy < -prev.offsetHeight / 2) {
+          moveRef.current(a, "up");
+          order.current = swap(ids, index, index - 1);
+          originY.current -= prev.offsetHeight + GAP;
+          dy += prev.offsetHeight + GAP;
+        } else break;
+      }
+      setDragDy(dy);
     }
-    setDragDy(dy);
-  }
 
-  function onPointerUp() {
-    setDragId(null);
-    setDragDy(0);
-  }
+    function onUp() {
+      setDragId(null);
+      setDragDy(0);
+    }
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, [dragId, apartments]);
 
   if (favorites.length < MIN_FAVORITES) {
     return (
@@ -128,9 +164,6 @@ export default function Ranking() {
                 className="ranking__handle"
                 aria-label={`${no.ranking.drag}: ${no.apartment.unit} ${a.unitNumber}`}
                 onPointerDown={(e) => onPointerDown(e, a.id)}
-                onPointerMove={(e) => onPointerMove(e, a)}
-                onPointerUp={onPointerUp}
-                onPointerCancel={onPointerUp}
               >
                 ⠿
               </button>
