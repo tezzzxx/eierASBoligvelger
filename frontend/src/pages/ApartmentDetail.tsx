@@ -68,10 +68,12 @@ export default function ApartmentDetail() {
       </p>
 
       <section className="detail__savings">
-        <p className="detail__savings-label">Du sparer ca.</p>
-        <p className="detail__savings-amount">{formatKr(a.savings)}</p>
+         <p className="detail__savings-label">Du sparer ca.</p>
+        <p className="detail__savings-amount">
+          {formatKr(monthlyLower(a.savings))} i måneden*
+        </p>
         <p className="detail__savings-monthly">
-          ≈ {formatKr(monthlyLower(a.savings))} lavere i måneden*
+          Totalt ca. {formatKr(a.savings)} lavere enn markedspris
         </p>
         <div className="detail__price-row">
           <span>{no.apartment.marketPrice}</span>
