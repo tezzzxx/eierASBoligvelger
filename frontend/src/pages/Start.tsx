@@ -21,6 +21,7 @@ export default function Start() {
         <h1>
           {no.start.intro} {PROJECT.name}
         </h1>
+        <p className="start__about">{no.start.about}</p>
         <p className="start__deadline">
           {no.start.deadlineLabel}: <strong>{PROJECT.deadline}</strong>
         </p>
@@ -44,15 +45,16 @@ export default function Start() {
         <p className="start__note">{no.start.notGuaranteed}</p>
       </section>
 
-      {me && (
-        <Link to="/bygget" className="start__cta">
-          {no.start.cta} ›
-        </Link>
-      )}
+      <Link to="/bygget" className="start__cta">
+        {no.start.cta} ›
+      </Link>
       {me === null && (
-        <a href={LOGIN_URL} className="start__cta">
-          {no.auth.login}
-        </a>
+        <>
+          <a href={LOGIN_URL} className="start__cta start__cta--secondary">
+            {no.auth.login}
+          </a>
+          <p className="start__login-hint">{no.start.loginHint}</p>
+        </>
       )}
     </main>
   );
