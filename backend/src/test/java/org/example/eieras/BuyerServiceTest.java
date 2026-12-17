@@ -5,6 +5,8 @@ import org.example.eieras.buyer.enums.Role;
 import org.example.eieras.interest.InterestRepo;
 import org.example.eieras.project.Project;
 import org.example.eieras.project.ProjectRepo;
+import org.example.eieras.ranking.RankingService;
+import org.example.eieras.ranking.ReceiptDto;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
@@ -14,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -37,6 +40,9 @@ class BuyerServiceTest {
 
     @InjectMocks
     private BuyerService buyerService;
+
+    @Mock
+    private RankingService rankingService;
 
     private Buyer testBuyer() {
         Buyer buyer = new Buyer("test-buyer-9", "Nora", "Kristiansen");
@@ -86,5 +92,21 @@ class BuyerServiceTest {
         InOrder order = inOrder(interestRepo, buyerRepo);
         order.verify(interestRepo).deleteByBuyer(buyer);
         order.verify(buyerRepo).delete(buyer);
+    }
+
+    @Test
+    void getMeIncludesReceiptWhenSubmitted() {
+        Buyer buyer = testBuyer();
+        buyer.markSubmitted("EIER-TEST-1");
+        ReceiptDto receipt = new ReceiptDto("EIER-TEST-1", buyer.getSubmittedAt(), 9, null, List.of());
+
+        when(currentBuyer.get()).thenReturn(buyer);
+        when(buyerRepo.countByRole(Role.BUYER)).thenReturn(32L);
+        when(projectRepo.findFirstByOrderByProjectIdAsc()).thenReturn(Optional.empty());
+        when(rankingService.receipt(buyer)).thenReturn(receipt);
+
+        BuyerDto result = buyerService.getMe();
+
+        assertThat(result.receipt()).isEqualTo(receipt);
     }
 }

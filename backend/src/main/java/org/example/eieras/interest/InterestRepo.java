@@ -17,5 +17,5 @@ public interface InterestRepo extends JpaRepository<Interest, Long> {
 
     void deleteByBuyer(Buyer buyer);
 
-
+    List<Interest> findByBuyerAndRankPositionIsNotNullOrderByRankPositionAsc(Buyer buyer);
 }
