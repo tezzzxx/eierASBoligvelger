@@ -10,6 +10,7 @@ import org.example.eieras.apartment.Apartment;
 import org.example.eieras.apartment.ApartmentRepo;
 import org.example.eieras.buyer.Buyer;
 import org.example.eieras.buyer.BuyerRepo;
+import org.example.eieras.common.ApartmentDto;
 import org.example.eieras.common.ApiException;
 import org.example.eieras.interest.Interest;
 import org.example.eieras.interest.InterestRepo;
@@ -72,6 +73,31 @@ public class RankingService {
             reference = referenceGenerator.generate();
         } while (buyerRepo.existsByReceiptReference(reference));
         return reference;
+    }
+
+    @Transactional(readOnly = true)
+    public ReceiptDto receipt(Buyer buyer) {
+        if (buyer.getSubmittedAt() == null) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "RECEIPT_NOT_FOUND");
+        }
+
+        List<Interest> ranked = interestRepo.findByBuyerAndRankPositionIsNotNullOrderByRankPositionAsc(buyer);
+
+        LocalDateTime deadline = ranked.isEmpty()
+                ? null
+                : ranked.get(0).getApartment().getProject().getSelectionDeadline();
+
+        List<ReceiptDto.RankedApartment> apartments = ranked.stream()
+                .map(i -> new ReceiptDto.RankedApartment(i.getRankPosition(), ApartmentDto.from(i.getApartment())))
+                .toList();
+
+        return new ReceiptDto(
+                buyer.getReceiptReference(),
+                buyer.getSubmittedAt(),
+                buyer.getQueuePosition(),
+                deadline,
+                apartments
+        );
     }
 
 }

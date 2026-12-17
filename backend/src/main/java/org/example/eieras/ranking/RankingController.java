@@ -18,4 +18,9 @@ public class RankingController {
     public SubmitDto submit(@RequestBody List<Long> apartmentIds) {
         return rankingService.submit(currentBuyer.get(), apartmentIds);
     }
+
+    @GetMapping("/receipt")
+    public ReceiptDto receipt() {
+        return rankingService.receipt(currentBuyer.get());
+    }
 }
