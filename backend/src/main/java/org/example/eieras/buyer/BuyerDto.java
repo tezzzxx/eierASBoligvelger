@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 import org.example.eieras.buyer.enums.Role;
 import org.example.eieras.common.Sun;
+import org.example.eieras.ranking.ReceiptDto;
 
 public record BuyerDto (
         String firstName,
@@ -15,11 +16,12 @@ public record BuyerDto (
         Instant submittedAt,
         String receiptReference,
         LocalDateTime deadline,
-        SavedFilters savedFilters)
+        SavedFilters savedFilters,
+        ReceiptDto receipt)
 {
     public record SavedFilters(Long maxPrice, Integer minRooms, String floors, Sun sun) {}
 
-    public static BuyerDto from(Buyer buyer, long queueSize, LocalDateTime deadline) {
+    public static BuyerDto from(Buyer buyer, long queueSize, LocalDateTime deadline, ReceiptDto receipt) {
         return new BuyerDto(
                 buyer.getFirstName(),
                 buyer.getLastName(),
@@ -34,7 +36,8 @@ public record BuyerDto (
                         buyer.getFilterMinRooms(),
                         buyer.getFilterFloors(),
                         buyer.getFilterSun()
-                )
+                ),
+                receipt
         );
     }
 }
