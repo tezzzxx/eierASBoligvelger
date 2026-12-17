@@ -2,13 +2,11 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { no } from "../i18n/no";
 import { useFavorites } from "../favorites/useFavorites";
-import { logout, useMe } from "../api/auth";
 import "./SiteHeader.css";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const { favorites } = useFavorites();
-  const me = useMe();
 
   // Med minst to favoritter går «Sammenlign» rett til de to første
   const compareHref =
@@ -18,6 +16,7 @@ export default function SiteHeader() {
     { to: "/boliger", label: "Alle boliger", end: true },
     { to: "/favoritter", label: `Mine favoritter (${favorites.length})` },
     { to: compareHref, label: no.list.compare },
+    { to: "/min-side", label: "Min side" },
   ];
 
   const close = () => setOpen(false);
@@ -54,11 +53,6 @@ export default function SiteHeader() {
               {l.label}
             </NavLink>
           ))}
-          {me && (
-            <button type="button" className="site-header__logout" onClick={logout}>
-              {no.auth.logout}
-            </button>
-          )}
         </nav>
       </div>
     </header>

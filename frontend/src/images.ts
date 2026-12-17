@@ -24,3 +24,7 @@ export const imagesFor = (bedrooms: number): GalleryImage[] => [
   { src: floorPlanFor(bedrooms), caption: `Plantegning, ${bedrooms} soverom` },
   ...photos(bedrooms),
 ];
+
+// Utsiktsbildet for en leilighet: bildet med «Utsikt» i bildeteksten
+export const viewImageFor = (bedrooms: number): GalleryImage =>
+  photos(bedrooms).find((p) => p.caption.startsWith("Utsikt")) ?? photos(bedrooms)[0];

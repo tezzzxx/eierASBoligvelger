@@ -6,6 +6,7 @@ import ApartmentDetail from "./pages/ApartmentDetail";
 import WhyCheaper from "./pages/WhyCheaper";
 import ComparePage from "./pages/ComparePage";
 import Favorites from "./pages/Favorites";
+import MyPage from "./pages/MyPage";
 import Ranking from "./pages/Ranking";
 import Confirm from "./pages/Confirm";
 import Receipt from "./pages/Receipt";
@@ -27,6 +28,7 @@ export default function App() {
             <Route path="/rangering" element={<Ranking />} />
             <Route path="/bekreft" element={<Confirm />} />
             <Route path="/kvittering" element={<Receipt />} />
+            <Route path="/min-side" element={<MyPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
