@@ -229,25 +229,17 @@
   position: relative;
   transition: box-shadow 0.2s, background-color 0.4s;
 }
+.ranking__item[draggable="true"] { cursor: grab; }
 .ranking__handle {
   flex-shrink: 0;
-  min-width: 36px;
-  min-height: 44px;
-  border: 0;
-  background: none;
   color: var(--color-muted);
   font-size: 1.4rem;
-  cursor: grab;
-  touch-action: none;
-  border-radius: var(--radius-small);
+  padding: 0 4px;
 }
-.ranking__handle:hover { background: var(--color-bg); color: var(--color-text); }
 .ranking__item.is-dragging {
-  z-index: 2;
-  box-shadow: 0 12px 28px rgba(20, 30, 90, 0.22);
-  background: #f7f8ff;
+  opacity: 0.5;
+  border-style: dashed;
 }
-.ranking__item.is-dragging .ranking__handle { cursor: grabbing; }
 .ranking__item.is-moved { background: #fff8d6; }
 
 .visually-hidden {
