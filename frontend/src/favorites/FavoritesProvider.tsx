@@ -29,6 +29,13 @@ export default function FavoritesProvider({
     }
   }, [favorites]);
 
+  // Meldingen («maks 3 favoritter») forsvinner av seg selv etter 3 sekunder
+  useEffect(() => {
+    if (!message) return;
+    const t = window.setTimeout(() => setMessage(""), 3000);
+    return () => window.clearTimeout(t);
+  }, [message]);
+
   function isFavorite(id: number) {
     return favorites.includes(id);
   }
@@ -46,13 +53,16 @@ export default function FavoritesProvider({
   }
 
   function moveFavorite(id: number, direction: "up" | "down") {
-    const index = favorites.indexOf(id);
-    const target = direction === "up" ? index - 1 : index + 1;
-    if (index === -1 || target < 0 || target >= favorites.length) return;
+    // Bruker siste verdi (prev), så raske flytt etter hverandre blir riktige
+    setFavorites((prev) => {
+      const index = prev.indexOf(id);
+      const target = direction === "up" ? index - 1 : index + 1;
+      if (index === -1 || target < 0 || target >= prev.length) return prev;
 
-    const next = [...favorites];
-    [next[index], next[target]] = [next[target], next[index]];
-    setFavorites(next);
+      const next = [...prev];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
   }
 
   return (
