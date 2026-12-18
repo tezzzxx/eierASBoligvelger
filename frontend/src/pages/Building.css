@@ -368,6 +368,12 @@
 .pick__bar-buttons .pick__btn--primary {
   flex: 0 0 auto;
 }
+.pick__panel-message {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-favorite);
+}
 .pick__bar-message {
   max-width: var(--content-width);
   margin: 0 auto 6px;
@@ -477,4 +483,9 @@
   .pick__bar {
     padding: 10px var(--space);
   }
+}
+
+/* Mobil: filterknappene får anbefalt trykkhøyde */
+@media (max-width: 760px) {
+  .pick__chip { min-height: 44px; }
 }

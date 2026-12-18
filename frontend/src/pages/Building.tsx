@@ -306,6 +306,11 @@ export default function Building() {
                   Se leilighet ›
                 </Link>
               </div>
+              {message && (
+                <p role="alert" className="pick__panel-message">
+                  {message}
+                </p>
+              )}
               {(() => {
                 // En annen leilighet er allerede valgt: gå rett til sammenligning
                 const other = compareIds.find((c) => c !== selected.id);
@@ -357,9 +362,10 @@ export default function Building() {
       </div>
 
       <div className="pick__bar" role="region" aria-label="Dine valg">
-        {(message || compareMessage) && (
+        {/* Når arket er åpent vises meldingen der i stedet, så det ikke blir dobbelt */}
+        {((message && !selected) || compareMessage) && (
           <p role="alert" className="pick__bar-message">
-            {message || compareMessage}
+            {compareMessage || message}
           </p>
         )}
         <div className="pick__bar-row">
