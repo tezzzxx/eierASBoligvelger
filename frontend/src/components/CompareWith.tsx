@@ -64,7 +64,7 @@ export default function CompareWith({ current }: { current: Apartment }) {
           <option value="">Velg …</option>
           {others.map((a) => (
             <option key={a.id} value={a.id}>
-              {a.unitNumber} · {a.rooms - 1} soverom · {formatKr(a.price)}
+              {a.unitNumber} · {a.rooms - 1} sov. · {(a.price / 1_000_000).toFixed(2).replace(".", ",")} mill.
             </option>
           ))}
         </select>
