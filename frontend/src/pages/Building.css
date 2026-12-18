@@ -189,11 +189,6 @@
   border: 1.5px dashed transparent;
   background: none;
 }
-.pick__note {
-  margin: 8px 0 0;
-  font-size: 0.8rem;
-  color: var(--color-muted);
-}
 .pick__empty {
   color: var(--color-muted);
 }
